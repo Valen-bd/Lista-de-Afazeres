@@ -7,17 +7,53 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Lista de Afazeres</h1>
-  </header>
+  <main class="todo-app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Organize o seu dia</p>
+        <h1>Lista de Afazeres</h1>
+      </div>
+      <div class="task-count" aria-live="polite">
+        <strong id="pending-count">0</strong>
+        <span>pendentes</span>
+      </div>
+    </header>
 
-  <main>
-    <p>Conteúdo principal da página.</p>
+    <form class="task-form" id="task-form">
+      <label class="sr-only" for="task-input">Nova tarefa</label>
+      <input
+        id="task-input"
+        name="task"
+        type="text"
+        placeholder="O que você precisa fazer?"
+        autocomplete="off"
+        maxlength="120"
+      >
+      <button type="submit" aria-label="Adicionar tarefa">
+        <span aria-hidden="true">+</span>
+        Adicionar
+      </button>
+    </form>
+
+    <nav class="filters" aria-label="Filtrar tarefas">
+      <button class="filter-button active" type="button" data-filter="all">Todas</button>
+      <button class="filter-button" type="button" data-filter="pending">Pendentes</button>
+      <button class="filter-button" type="button" data-filter="completed">Concluídas</button>
+    </nav>
+
+    <section>
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <p>Nenhuma tarefa por aqui.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span id="remaining-label">0 tarefas restantes</span>
+      <button id="clear-completed" type="button">Limpar concluídas</button>
+    </footer>
   </main>
-
-  <footer>
-    <p>Rodapé</p>
-  </footer>
 
   <script src="script.js"></script>
 </body>
